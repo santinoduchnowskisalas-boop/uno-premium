@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNO ONLINE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="logo">UNO<span>ONLINE</span></div><div class="tag">MULTIJUGADOR · HASTA 10</div></header>
+    <section id="lobby" class="panel">
+      <p class="eyebrow">LA MESA ESTÁ LISTA</p><h1>Jugá con tus amigos.</h1>
+      <p class="muted">Creá una sala o entrá con el código de alguien.</p>
+      <label>Tu nombre<input id="name" maxlength="16" placeholder="Ej: Santino" value="Jugador"></label>
+      <div class="actions"><button id="create" class="primary">Crear sala</button></div>
+      <div class="joinrow"><input id="roomCode" maxlength="6" placeholder="CÓDIGO"><button id="join">Unirme</button></div>
+      <p id="lobbyMsg" class="notice">Reglas de casa: se pueden acumular +2 y +4 entre sí.</p>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="gamehead panel">
+        <div><p class="eyebrow">CÓDIGO DE SALA</p><div class="roomline"><strong id="codeText">------</strong><button id="copy">Copiar</button></div></div>
+        <div class="turnbox"><small>TURNO</small><strong id="turnText">—</strong></div>
+      </div>
+      <div class="table panel">
+        <div class="players" id="players"></div>
+        <div class="centerplay">
+          <div class="pilelabel">CARTA ACTUAL</div>
+          <div id="topCard" class="uno-card big">UNO</div>
+          <div id="pending" class="pending"></div>
+          <div class="controls"><button id="draw" class="primary">Robar / aceptar</button><button id="start">Empezar partida</button></div>
+          <div id="status" class="status">Esperando jugadores...</div>
+        </div>
+      </div>
+      <section class="handpanel panel"><div class="handtitle"><h2>Tus cartas</h2><span id="handCount" class="muted"></span></div><div id="hand" class="hand"></div></section>
+      <p class="footnote">Si jugás desde otra casa, el servidor debe estar publicado en internet; localhost solo funciona en tu PC.</p>
+    </section>
+  </main>
+  <div id="colorModal" class="modal hidden"><div class="modalbox"><h2>Elegí un color</h2><div class="colorchoices"><button data-color="red" class="red"></button><button data-color="yellow" class="yellow"></button><button data-color="green" class="green"></button><button data-color="blue" class="blue"></button></div></div></div>
+  <script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body>
+</html>
